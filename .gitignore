@@ -5,7 +5,3 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 *.dump
-# Terraform: el estado y los providers no se suben
-.terraform/
-*.tfstate
-*.tfstate.*
