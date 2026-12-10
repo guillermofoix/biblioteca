@@ -103,6 +103,15 @@ output "ip" {
   value = aws_instance.produccion.public_ip
 }
 
-output "tunel" {
-  value = "ssh -i $HOME\\Downloads\\labsuser.pem -L 5000:localhost:5000 ubuntu@${aws_instance.produccion.public_ip}"
+# El comando para conectarte con túnel desde tu PC: terraform output -raw tunel_lliurex (o tunel_windows)
+locals {
+  ip = aws_instance.produccion.public_ip
+}
+
+output "tunel_lliurex" {
+  value = "ssh -i ~/Descargas/labsuser.pem -L 5000:localhost:5000 ubuntu@${local.ip}"
+}
+
+output "tunel_windows" {
+  value = "ssh -i \"$HOME\\Downloads\\labsuser.pem\" -L 5000:localhost:5000 ubuntu@${local.ip}"
 }

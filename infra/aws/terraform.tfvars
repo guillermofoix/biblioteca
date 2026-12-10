@@ -1,2 +1,2 @@
 repositorio   = "guillermofoix/biblioteca"
-sg_produccion = "muro-ec2-sg"
+sg_produccion = "aula-ec2-sg"
